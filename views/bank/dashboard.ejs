@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureBank — Dashboard</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">🏦 SecureBank</div>
+        <div class="nav-links">
+            <a href="/dashboard" class="active">Dashboard</a>
+            <a href="/transfer">Transfer</a>
+            <a href="/admin">Admin</a>
+            <a href="/logout" class="btn-logout">Logout (<%= user.username %>)</a>
+        </div>
+    </nav>
+
+    <!-- Defense Status Banner -->
+    <div class="defense-banner defense-<%= defenses.csrfToken ? 'on' : 'off' %>">
+        CSRF Protection: <%= defenses.csrfToken ? '🛡️ ON' : '⚠️ OFF' %> |
+            SameSite: <%= defenses.sameSite %> |
+                Referer Check: <%= defenses.refererCheck ? '🛡️ ON' : '⚠️ OFF' %>
+    </div>
+
+    <main class="container">
+        <div class="welcome-card">
+            <h2>Welcome, <span class="highlight">
+                    <%= user.username %>
+                </span>!</h2>
+            <div class="balance-display">
+                <span class="balance-label">Current Balance</span>
+                <span class="balance-amount">₹<%= user.balance.toLocaleString() %></span>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>📋 Recent Transactions</h3>
+            <% if (transactions.length===0) { %>
+                <p class="empty-state">No transactions yet.</p>
+                <% } else { %>
+                    <table class="tx-table">
+                        <thead>
+                            <tr>
+                                <th>From</th>
+                                <th>To</th>
+                                <th>Amount</th>
+                                <th>Time</th>
+                                <th>Type</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% transactions.forEach(tx=> { %>
+                                <tr class="<%= tx.was_csrf ? 'csrf-row' : '' %>">
+                                    <td>
+                                        <%= tx.from_user %>
+                                    </td>
+                                    <td>
+                                        <%= tx.to_user %>
+                                    </td>
+                                    <td>₹<%= tx.amount.toLocaleString() %>
+                                    </td>
+                                    <td>
+                                        <%= tx.timestamp %>
+                                    </td>
+                                    <td>
+                                        <% if (tx.was_csrf) { %>
+                                            <span class="badge badge-danger">⚠️ CSRF Attack</span>
+                                            <% } else { %>
+                                                <span class="badge badge-safe">✅ Legitimate</span>
+                                                <% } %>
+                                    </td>
+                                </tr>
+                                <% }) %>
+                        </tbody>
+                    </table>
+                    <% } %>
+        </div>
+    </main>
+</body>
+
+</html>

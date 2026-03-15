@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureBank — Admin Panel</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">🏦 SecureBank</div>
+        <div class="nav-links">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/transfer">Transfer</a>
+            <a href="/admin" class="active">Admin</a>
+            <a href="/logout" class="btn-logout">Logout (<%= user.username %>)</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h2>🛡️ CSRF Defense Control Panel</h2>
+
+        <% if (typeof saved !=='undefined' && saved) { %>
+            <div class="alert alert-success">✅ Defense settings updated!</div>
+            <% } %>
+
+                <!-- Defense Toggles -->
+                <div class="admin-card">
+                    <h3>Defense Settings</h3>
+                    <form method="POST" action="/admin" class="admin-form">
+
+                        <!-- CSRF Token Toggle -->
+                        <div class="defense-toggle">
+                            <div class="toggle-info">
+                                <h4>1. CSRF Token (Synchronizer Token Pattern)</h4>
+                                <p>Embeds a unique, secret token in each form. The server validates this token on every
+                                    state-changing request. Attackers can't read the token due to the same-origin
+                                    policy.</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" name="csrfToken" <%=defenses.csrfToken ? 'checked' : '' %>>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <!-- SameSite Cookie -->
+                        <div class="defense-toggle">
+                            <div class="toggle-info">
+                                <h4>2. SameSite Cookie Attribute</h4>
+                                <p>Controls whether cookies are sent with cross-site requests.</p>
+                                <ul>
+                                    <li><strong>None</strong> — Cookies sent with ALL requests (vulnerable)</li>
+                                    <li><strong>Lax</strong> — Cookies sent on top-level navigations only (blocks POST
+                                        CSRF)</li>
+                                    <li><strong>Strict</strong> — Cookies never sent cross-site (maximum protection)
+                                    </li>
+                                </ul>
+                            </div>
+                            <select name="sameSite" class="select-defense">
+                                <option value="None" <%=defenses.sameSite==='None' ? 'selected' : '' %>>None
+                                    (Vulnerable)</option>
+                                <option value="Lax" <%=defenses.sameSite==='Lax' ? 'selected' : '' %>>Lax (Partial)
+                                </option>
+                                <option value="Strict" <%=defenses.sameSite==='Strict' ? 'selected' : '' %>>Strict
+                                    (Full)</option>
+                            </select>
+                        </div>
+
+                        <!-- Referer Check -->
+                        <div class="defense-toggle">
+                            <div class="toggle-info">
+                                <h4>3. Referer / Origin Header Check</h4>
+                                <p>Validates that the request originated from the same site by checking the HTTP Referer
+                                    or Origin header. Can be bypassed in some scenarios but adds a layer of defense.</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" name="refererCheck" <%=defenses.refererCheck ? 'checked' : '' %>>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full">Save Defense Settings</button>
+                    </form>
+                </div>
+
+                <!-- Current Status -->
+                <div class="admin-card">
+                    <h3>📊 Current Status</h3>
+                    <table class="status-table">
+                        <tr>
+                            <td>CSRF Token</td>
+                            <td><span class="badge <%= defenses.csrfToken ? 'badge-safe' : 'badge-danger' %>">
+                                    <%= defenses.csrfToken ? '🛡️ ENABLED' : '⚠️ DISABLED' %>
+                                </span></td>
+                        </tr>
+                        <tr>
+                            <td>SameSite Cookie</td>
+                            <td><span class="badge <%= defenses.sameSite === 'None' ? 'badge-danger' : 'badge-safe' %>">
+                                    <%= defenses.sameSite %>
+                                </span></td>
+                        </tr>
+                        <tr>
+                            <td>Referer Check</td>
+                            <td><span class="badge <%= defenses.refererCheck ? 'badge-safe' : 'badge-danger' %>">
+                                    <%= defenses.refererCheck ? '🛡️ ENABLED' : '⚠️ DISABLED' %>
+                                </span></td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- User Balances -->
+                <div class="admin-card">
+                    <h3>💰 User Balances</h3>
+                    <table class="tx-table">
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Balance</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% allUsers.forEach(u=> { %>
+                                <tr>
+                                    <td>
+                                        <%= u.username %>
+                                    </td>
+                                    <td>₹<%= u.balance.toLocaleString() %>
+                                    </td>
+                                </tr>
+                                <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- CSRF Attack Log -->
+                <div class="admin-card">
+                    <h3>🚨 CSRF Attack Log</h3>
+                    <% if (recentAttacks.length===0) { %>
+                        <p class="empty-state">No CSRF attacks detected yet.</p>
+                        <% } else { %>
+                            <table class="tx-table">
+                                <thead>
+                                    <tr>
+                                        <th>From</th>
+                                        <th>To</th>
+                                        <th>Amount</th>
+                                        <th>Time</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% recentAttacks.forEach(tx=> { %>
+                                        <tr class="csrf-row">
+                                            <td>
+                                                <%= tx.from_user %>
+                                            </td>
+                                            <td>
+                                                <%= tx.to_user %>
+                                            </td>
+                                            <td>₹<%= tx.amount.toLocaleString() %>
+                                            </td>
+                                            <td>
+                                                <%= tx.timestamp %>
+                                            </td>
+                                        </tr>
+                                        <% }) %>
+                                </tbody>
+                            </table>
+                            <% } %>
+                </div>
+
+                <!-- Reset Button -->
+                <div class="admin-card">
+                    <h3>🔄 Reset Demo</h3>
+                    <p>Reset all balances and clear transaction history to restart the demo.</p>
+                    <form method="POST" action="/admin/reset">
+                        <button type="submit" class="btn btn-danger btn-full">Reset All Data</button>
+                    </form>
+                </div>
+
+                <!-- Attacker Site Link -->
+                <div class="admin-card attacker-link-card">
+                    <h3>😈 Attacker Site</h3>
+                    <p>Open the attacker's malicious website to launch CSRF attacks:</p>
+                    <a href="http://localhost:8080" target="_blank" class="btn btn-danger btn-full">Open Attacker Site
+                        (port 8080) →</a>
+                </div>
+    </main>
+</body>
+
+</html>

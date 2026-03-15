@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureBank — Transfer Money</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">🏦 SecureBank</div>
+        <div class="nav-links">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/transfer" class="active">Transfer</a>
+            <a href="/admin">Admin</a>
+            <a href="/logout" class="btn-logout">Logout (<%= user.username %>)</a>
+        </div>
+    </nav>
+
+    <!-- Defense Status Banner -->
+    <div class="defense-banner defense-<%= defenses.csrfToken ? 'on' : 'off' %>">
+        CSRF Protection: <%= defenses.csrfToken ? '🛡️ ON' : '⚠️ OFF' %> |
+            SameSite: <%= defenses.sameSite %> |
+                Referer Check: <%= defenses.refererCheck ? '🛡️ ON' : '⚠️ OFF' %>
+    </div>
+
+    <main class="container">
+        <div class="transfer-card">
+            <h2>💸 Transfer Money</h2>
+
+            <% if (error) { %>
+                <div class="alert alert-error">
+                    <%= error %>
+                </div>
+                <% } %>
+                    <% if (success) { %>
+                        <div class="alert alert-success">
+                            <%= success %>
+                        </div>
+                        <% } %>
+
+                            <form method="POST" action="/transfer" class="transfer-form">
+                                <!-- CSRF Token (hidden field) -->
+                                <% if (defenses.csrfToken) { %>
+                                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                                    <div class="token-display">
+                                        <span class="token-label">🔒 CSRF Token:</span>
+                                        <code class="token-value"><%= csrfToken.substring(0, 16) %>...</code>
+                                    </div>
+                                    <% } else { %>
+                                        <div class="token-display token-missing">
+                                            <span class="token-label">⚠️ No CSRF Token</span>
+                                            <span class="token-hint">Enable on Admin Panel to protect this form</span>
+                                        </div>
+                                        <% } %>
+
+                                            <div class="form-group">
+                                                <label for="to">Recipient</label>
+                                                <select id="to" name="to" required>
+                                                    <option value="">Select recipient...</option>
+                                                    <% users.forEach(u=> { %>
+                                                        <option value="<%= u.username %>">
+                                                            <%= u.username %>
+                                                        </option>
+                                                        <% }) %>
+                                                </select>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label for="amount">Amount (₹)</label>
+                                                <input type="number" id="amount" name="amount" min="1"
+                                                    placeholder="Enter amount" required>
+                                            </div>
+
+                                            <button type="submit" class="btn btn-primary btn-full">Transfer
+                                                Money</button>
+                            </form>
+        </div>
+
+        <!-- How CSRF Token Works (educational) -->
+        <div class="info-card">
+            <h3>📖 How CSRF Protection Works</h3>
+            <div class="info-content">
+                <p><strong>Without protection:</strong> Any website can submit a form to this page using your session
+                    cookies. The server can't tell if YOU initiated the request.</p>
+                <p><strong>With CSRF Token:</strong> A unique, unpredictable token is embedded in the form. The
+                    attacker's page can't read this token (same-origin policy), so their forged requests will be
+                    rejected.</p>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>

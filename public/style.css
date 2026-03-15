@@ -1,0 +1,536 @@
+/* ================================================
+   SecureBank — Bank App Styles
+   ================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #0f1117;
+  color: #e4e4e7;
+  min-height: 100vh;
+}
+
+/* ── Navbar ──────────────────────────────────── */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: #161822;
+  border-bottom: 1px solid #2a2d3a;
+}
+
+.nav-brand {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #22c55e;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.nav-links a {
+  color: #a1a1aa;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+
+.nav-links a:hover, .nav-links a.active {
+  color: #fff;
+  background: #22c55e20;
+}
+
+.btn-logout {
+  color: #ef4444 !important;
+}
+
+.btn-logout:hover {
+  background: #ef444420 !important;
+}
+
+/* ── Defense Banner ─────────────────────────── */
+.defense-banner {
+  text-align: center;
+  padding: 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.defense-on {
+  background: #166534;
+  color: #86efac;
+  border-bottom: 2px solid #22c55e;
+}
+
+.defense-off {
+  background: #7f1d1d;
+  color: #fca5a5;
+  border-bottom: 2px solid #ef4444;
+  animation: pulse-danger 2s infinite;
+}
+
+@keyframes pulse-danger {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+/* ── Container ──────────────────────────────── */
+.container {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+}
+
+/* ── Login Page ─────────────────────────────── */
+.login-page {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.login-container {
+  background: #161822;
+  border: 1px solid #2a2d3a;
+  border-radius: 16px;
+  padding: 3rem;
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+}
+
+.bank-logo {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+.login-container h1 {
+  font-size: 1.8rem;
+  color: #22c55e;
+  margin-bottom: 0.3rem;
+}
+
+.subtitle {
+  color: #71717a;
+  margin-bottom: 2rem;
+}
+
+.login-form {
+  text-align: left;
+}
+
+.demo-credentials {
+  margin-top: 2rem;
+  padding: 1rem;
+  background: #1e2030;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: #a1a1aa;
+  text-align: left;
+}
+
+.demo-credentials p {
+  margin-bottom: 0.3rem;
+}
+
+/* ── Form Elements ──────────────────────────── */
+.form-group {
+  margin-bottom: 1.2rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.85rem;
+  color: #a1a1aa;
+  font-weight: 500;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: #1e2030;
+  border: 1px solid #2a2d3a;
+  border-radius: 8px;
+  color: #e4e4e7;
+  font-size: 0.95rem;
+  font-family: inherit;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #22c55e;
+}
+
+/* ── Buttons ────────────────────────────────── */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background: #22c55e;
+  color: #0f1117;
+}
+
+.btn-primary:hover {
+  background: #16a34a;
+  transform: translateY(-1px);
+}
+
+.btn-danger {
+  background: #ef4444;
+  color: #fff;
+}
+
+.btn-danger:hover {
+  background: #dc2626;
+  transform: translateY(-1px);
+}
+
+.btn-full {
+  width: 100%;
+}
+
+/* ── Alerts ─────────────────────────────────── */
+.alert {
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.alert-error {
+  background: #7f1d1d;
+  color: #fca5a5;
+  border: 1px solid #991b1b;
+}
+
+.alert-success {
+  background: #14532d;
+  color: #86efac;
+  border: 1px solid #166534;
+}
+
+/* ── Welcome Card ───────────────────────────── */
+.welcome-card {
+  background: linear-gradient(135deg, #161822, #1e2030);
+  border: 1px solid #2a2d3a;
+  border-radius: 16px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+}
+
+.welcome-card h2 {
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+}
+
+.highlight {
+  color: #22c55e;
+}
+
+.balance-display {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.balance-label {
+  font-size: 0.85rem;
+  color: #71717a;
+}
+
+.balance-amount {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #22c55e;
+}
+
+/* ── Section ────────────────────────────────── */
+.section {
+  background: #161822;
+  border: 1px solid #2a2d3a;
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.section h3 {
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+/* ── Tables ─────────────────────────────────── */
+.tx-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tx-table th {
+  text-align: left;
+  padding: 0.75rem;
+  font-size: 0.8rem;
+  color: #71717a;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid #2a2d3a;
+}
+
+.tx-table td {
+  padding: 0.75rem;
+  font-size: 0.9rem;
+  border-bottom: 1px solid #1e2030;
+}
+
+.csrf-row {
+  background: #7f1d1d20;
+}
+
+.csrf-row td {
+  color: #fca5a5;
+}
+
+/* ── Badges ─────────────────────────────────── */
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.badge-safe {
+  background: #14532d;
+  color: #86efac;
+}
+
+.badge-danger {
+  background: #7f1d1d;
+  color: #fca5a5;
+}
+
+.empty-state {
+  color: #71717a;
+  font-style: italic;
+  text-align: center;
+  padding: 2rem;
+}
+
+/* ── Transfer Card ──────────────────────────── */
+.transfer-card {
+  background: #161822;
+  border: 1px solid #2a2d3a;
+  border-radius: 16px;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.transfer-card h2 {
+  margin-bottom: 1.5rem;
+}
+
+.token-display {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: #14532d;
+  border: 1px solid #166534;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  font-size: 0.85rem;
+}
+
+.token-missing {
+  background: #7f1d1d;
+  border-color: #991b1b;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.token-label {
+  font-weight: 600;
+}
+
+.token-hint {
+  font-size: 0.8rem;
+  color: #fca5a5;
+}
+
+.token-value {
+  background: #0f1117;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 0.8rem;
+  color: #86efac;
+}
+
+/* ── Info Card ──────────────────────────────── */
+.info-card {
+  background: #161822;
+  border: 1px solid #2a2d3a;
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.info-card h3 {
+  margin-bottom: 1rem;
+}
+
+.info-content p {
+  margin-bottom: 0.8rem;
+  font-size: 0.9rem;
+  color: #a1a1aa;
+  line-height: 1.6;
+}
+
+/* ── Admin Panel ────────────────────────────── */
+.admin-card {
+  background: #161822;
+  border: 1px solid #2a2d3a;
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.admin-card h3 {
+  margin-bottom: 1rem;
+}
+
+.defense-toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background: #1e2030;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+}
+
+.toggle-info {
+  flex: 1;
+}
+
+.toggle-info h4 {
+  margin-bottom: 0.5rem;
+  color: #e4e4e7;
+}
+
+.toggle-info p, .toggle-info li {
+  font-size: 0.85rem;
+  color: #a1a1aa;
+  line-height: 1.5;
+}
+
+.toggle-info ul {
+  margin-top: 0.5rem;
+  padding-left: 1.2rem;
+}
+
+/* Toggle Switch */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 56px;
+  height: 30px;
+  flex-shrink: 0;
+  margin-top: 0.25rem;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background: #3f3f46;
+  border-radius: 30px;
+  transition: 0.3s;
+}
+
+.slider::before {
+  content: '';
+  position: absolute;
+  height: 22px;
+  width: 22px;
+  left: 4px;
+  bottom: 4px;
+  background: #e4e4e7;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+.switch input:checked + .slider {
+  background: #22c55e;
+}
+
+.switch input:checked + .slider::before {
+  transform: translateX(26px);
+}
+
+.select-defense {
+  padding: 0.5rem 1rem;
+  background: #0f1117;
+  border: 1px solid #2a2d3a;
+  border-radius: 8px;
+  color: #e4e4e7;
+  font-size: 0.9rem;
+  font-family: inherit;
+  min-width: 180px;
+  flex-shrink: 0;
+}
+
+.status-table {
+  width: 100%;
+}
+
+.status-table td {
+  padding: 0.75rem;
+  border-bottom: 1px solid #1e2030;
+}
+
+.status-table td:first-child {
+  font-weight: 600;
+  color: #a1a1aa;
+}
+
+.attacker-link-card {
+  border-color: #991b1b;
+  background: #1a1020;
+}

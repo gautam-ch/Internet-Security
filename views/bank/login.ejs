@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecureBank — Login</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="login-page">
+  <div class="login-container">
+    <div class="bank-logo">🏦</div>
+    <h1>SecureBank</h1>
+    <p class="subtitle">Internet Banking Login</p>
+
+    <% if (error) { %>
+      <div class="alert alert-error"><%= error %></div>
+    <% } %>
+
+    <form method="POST" action="/login" class="login-form">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" placeholder="Enter username" required autofocus>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Enter password" required>
+      </div>
+      <button type="submit" class="btn btn-primary btn-full">Login</button>
+    </form>
+
+    <div class="demo-credentials">
+      <p><strong>Demo Accounts:</strong></p>
+      <p>👩 alice / password123 (₹10,000)</p>
+      <p>👨 bob / password123 (₹5,000)</p>
+    </div>
+  </div>
+
+  <!-- Defense Status Banner -->
+  <div class="defense-banner defense-<%= defenses.csrfToken ? 'on' : 'off' %>">
+    CSRF Protection: <%= defenses.csrfToken ? '🛡️ ON' : '⚠️ OFF' %> |
+    SameSite: <%= defenses.sameSite %> |
+    Referer Check: <%= defenses.refererCheck ? '🛡️ ON' : '⚠️ OFF' %>
+  </div>
+</body>
+</html>

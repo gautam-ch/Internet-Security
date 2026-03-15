@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎉 Congratulations! You Won!</title>
+    <link rel="stylesheet" href="/attacker-style.css">
+</head>
+
+<body class="attacker-page">
+    <div class="lure-container">
+        <div class="sparkle">🎉✨🎊</div>
+        <h1>CONGRATULATIONS!</h1>
+        <h2>You have won a FREE iPhone 16 Pro!</h2>
+        <p class="lure-text">Click below to claim your prize. This is a limited-time offer!</p>
+
+        <div class="attack-buttons">
+            <a href="/get-attack" class="btn-claim">
+                🎁 Claim Prize (GET Attack)
+            </a>
+            <a href="/post-attack" class="btn-claim">
+                🏆 Claim Prize (POST Attack)
+            </a>
+        </div>
+
+        <p class="fine-print">* This is a simulated attacker site for CSRF educational demo</p>
+
+        <!-- Explanation Box -->
+        <div class="explain-box">
+            <h3>😈 What's really happening?</h3>
+            <p>This page is hosted on <strong>localhost:8080</strong> (a different origin than the bank at
+                <strong>localhost:5000</strong>).</p>
+            <p>When you click the links above, your browser will send requests to the bank app — and because you're
+                logged in, your session cookies will be attached automatically!</p>
+            <p>The links above trigger:</p>
+            <ul>
+                <li><strong>GET Attack</strong> — Uses an &lt;img&gt; tag to silently request a money transfer</li>
+                <li><strong>POST Attack</strong> — Uses a hidden auto-submitting form to POST a transfer</li>
+            </ul>
+        </div>
+    </div>
+</body>
+
+</html>
